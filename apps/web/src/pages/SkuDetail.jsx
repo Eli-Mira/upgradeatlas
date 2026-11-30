@@ -12,7 +12,6 @@ export default function SkuDetail({ partNumber, copy, localeKey, navigate, compa
 
   useEffect(() => {
     const abort = new AbortController()
-    setState({ status: 'loading', sku: null })
 
     fetchLaptop(partNumber, { signal: abort.signal })
       .then((sku) => {

@@ -24,27 +24,32 @@ export default function Catalog({ copy, localeKey, navigate, compare }) {
 
   const retry = useCallback(() => setAttempt((value) => value + 1), [])
 
-  useEffect(() => { setPage(1) }, [query, minRam, [...brands].join(','), maxPrice, [...useCases].join(',')])
+    const brandKey = [...brands].join(',')
+    const useCaseKey = [...useCases].join(',')
+    const brandSize = brands.size
+    const useCaseSize = useCases.size
 
-  useEffect(() => {
-    const abort = new AbortController()
-    const clientFilteringActive = brands.size > 0 || useCases.size > 0 || maxPrice < MAX_PRICE
-    const perPage = clientFilteringActive ? 100 : 24
+    useEffect(() => { setPage(1) }, [query, minRam, brandKey, maxPrice, useCaseKey])
 
-    setState((previous) => ({ ...previous, status: 'loading' }))
+    useEffect(() => {
+      const abort = new AbortController()
+      const clientFilteringActive = brandSize > 0 || useCaseSize > 0 || maxPrice < MAX_PRICE
+      const perPage = clientFilteringActive ? 100 : 24
 
-    fetchLaptops({ q: query, page: 1, perPage, minRamGb: minRam, signal: abort.signal })
-      .then((result) => {
-        if (abort.signal.aborted) return
-        setState({ status: 'ready', rows: result.rows, lastPage: result.lastPage, total: result.total })
-      })
-      .catch((failure) => {
-        if (failure.name === 'AbortError') return
-        setState({ status: 'error', rows: [], lastPage: 1, total: 0 })
-      })
+      setState((previous) => ({ ...previous, status: 'loading' }))
 
-    return () => abort.abort()
-  }, [query, minRam, [...brands].join(','), maxPrice, [...useCases].join(','), attempt])
+      fetchLaptops({ q: query, page: 1, perPage, minRamGb: minRam, signal: abort.signal })
+        .then((result) => {
+          if (abort.signal.aborted) return
+          setState({ status: 'ready', rows: result.rows, lastPage: result.lastPage, total: result.total })
+        })
+        .catch((failure) => {
+          if (failure.name === 'AbortError') return
+          setState({ status: 'error', rows: [], lastPage: 1, total: 0 })
+        })
+
+      return () => abort.abort()
+    }, [query, minRam, brandKey, maxPrice, useCaseKey, brandSize, useCaseSize, attempt])
 
   function submitSearch(event) {
     event.preventDefault()
@@ -58,22 +63,24 @@ export default function Catalog({ copy, localeKey, navigate, compare }) {
   }
 
   function toggleBrand(slug) {
-    setPage(1)
-    setBrands((current) => {
-      const next = new Set(current)
-      next.has(slug) ? next.delete(slug) : next.add(slug)
-      return next
-    })
-  }
+      setPage(1)
+      setBrands((current) => {
+        const next = new Set(current)
+        if (next.has(slug)) next.delete(slug)
+        else next.add(slug)
+        return next
+      })
+    }
 
-  function toggleUseCase(key) {
-    setPage(1)
-    setUseCases((current) => {
-      const next = new Set(current)
-      next.has(key) ? next.delete(key) : next.add(key)
-      return next
-    })
-  }
+    function toggleUseCase(key) {
+      setPage(1)
+      setUseCases((current) => {
+        const next = new Set(current)
+        if (next.has(key)) next.delete(key)
+        else next.add(key)
+        return next
+      })
+    }
 
   function changeMaxPrice(value) {
     setPage(1)
@@ -110,13 +117,13 @@ export default function Catalog({ copy, localeKey, navigate, compare }) {
   }
 
   const { status, rows, lastPage, total } = state
-  const clientFilteringActive = brands.size > 0 || useCases.size > 0 || maxPrice < MAX_PRICE
-  const filteredRows = clientFilteringActive ? rows.filter(matchesClientFilters) : rows
-  const displayLastPage = clientFilteringActive ? Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE)) : lastPage
-  const displayRows = clientFilteringActive ? filteredRows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE) : rows
-  const displayTotal = clientFilteringActive ? filteredRows.length : total
-  const hasFilters = Boolean(query) || minRam !== null || brands.size > 0 || useCases.size > 0 || maxPrice < MAX_PRICE
-  const activeFilterCount = brands.size + useCases.size + (minRam !== null ? 1 : 0) + (query ? 1 : 0) + (maxPrice < MAX_PRICE ? 1 : 0)
+    const clientFilteringActive = brandSize > 0 || useCaseSize > 0 || maxPrice < MAX_PRICE
+    const filteredRows = clientFilteringActive ? rows.filter(matchesClientFilters) : rows
+    const displayLastPage = clientFilteringActive ? Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE)) : lastPage
+    const displayRows = clientFilteringActive ? filteredRows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE) : rows
+    const displayTotal = clientFilteringActive ? filteredRows.length : total
+    const hasFilters = Boolean(query) || minRam !== null || brandSize > 0 || useCaseSize > 0 || maxPrice < MAX_PRICE
+    const activeFilterCount = brandSize + useCaseSize + (minRam !== null ? 1 : 0) + (query ? 1 : 0) + (maxPrice < MAX_PRICE ? 1 : 0)
 
   return (
     <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:py-20">

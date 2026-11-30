@@ -15,15 +15,11 @@ export default function Upgrade({ partNumber, copy, navigate }) {
   const [state, setState] = useState({ status: 'idle', data: null })
   const [attempt, setAttempt] = useState(0)
 
-  useEffect(() => {
-    setInput(partNumber ?? '')
-  }, [partNumber])
+  // Sync input with partNumber prop without effect
+  const effectiveInput = partNumber ?? input
 
   useEffect(() => {
-    if (!partNumber) {
-      setState({ status: 'idle', data: null })
-      return undefined
-    }
+    if (!partNumber) return
 
     const abort = new AbortController()
     setState({ status: 'loading', data: null })
@@ -68,17 +64,17 @@ export default function Upgrade({ partNumber, copy, navigate }) {
             {u.lookup}
           </label>
           <input
-            id="upgrade-part"
-            name="part"
-            type="text"
-            dir="ltr"
-            value={input}
-            onChange={(event) => setInput(event.target.value)}
-            placeholder={u.lookupHint}
-            autoComplete="off"
-            spellCheck={false}
-            className="w-full rounded-[var(--radius-surface)] border hairline bg-graphite-900 px-3 py-2.5 font-mono text-sm text-graphite-100 placeholder:text-graphite-500"
-          />
+                      id="upgrade-part"
+                      name="part"
+                      type="text"
+                      dir="ltr"
+                      value={effectiveInput}
+                      onChange={(event) => setInput(event.target.value)}
+                      placeholder={u.lookupHint}
+                      autoComplete="off"
+                      spellCheck={false}
+                      className="w-full rounded-[var(--radius-surface)] border hairline bg-graphite-900 px-3 py-2.5 font-mono text-sm text-graphite-100 placeholder:text-graphite-500"
+                    />
         </div>
         <button
           type="submit"
