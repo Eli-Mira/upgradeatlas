@@ -4,7 +4,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
-    database_url: str = "postgresql+psycopg://upgradeatlas_app:ua-dev-change-me@127.0.0.1:5432/upgradeatlas"
+    # Require explicit DATABASE_URL from environment or local .env (no embedded default secret)
+    database_url: str
     app_env: str = "development"
     app_log_level: str = "INFO"
 

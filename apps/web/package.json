@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "test": "node --test test/costValidation.test.js",
+    "test": "node --test test/costValidation.test.js test/api.test.js",
     "preview": "vite preview"
   },
   "dependencies": {
