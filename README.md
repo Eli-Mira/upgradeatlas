@@ -1,24 +1,21 @@
 # UpgradeAtlas
 
-Egypt-first, exact-SKU laptop buying & upgrade advisor (college project).
+Exact-SKU laptop research and upgrade-versus-replacement cost advisor built for buyers in Egypt.
 
-Approved stack:
-- Frontend: React + JavaScript + HTML5/CSS3 + Tailwind CSS
+Stack:
+- Frontend: React, JavaScript, HTML5/CSS3, Tailwind CSS
 - Backend: PHP 8.3+ / Laravel 13
 - Database: PostgreSQL 16
-- Development: Git, GitHub, Docker
+- Tooling: Git, GitHub Actions, Docker
 
 See `docs/PRD.md`, `docs/ARCHITECTURE.md`, and `docs/DECISIONS.md`.
 
-## Current frontend authority
+## Frontend structure
 
-The sole authoritative implementation of the current frontend design is `prototypes/visual-redesign/index.html` -> `prototypes/visual-redesign/src/main.tsx` and its imported `App.tsx`, `pages/`, `components/`, `data/` modules and the recovered `src/index.css` design system. Run `npm run dev` in `prototypes/visual-redesign` and open `http://127.0.0.1:5174`. See `prototypes/visual-redesign/FRONTEND_ARCHITECTURE.md` for the source map, checks and archive recovery.
+- `prototypes/visual-redesign/` holds the reference visual design build (`npm run dev` on `http://127.0.0.1:5174`). See `prototypes/visual-redesign/FRONTEND_ARCHITECTURE.md`.
+- `apps/web/` holds the API-connected React frontend (`npm run dev` on `http://127.0.0.1:5173`, proxying `/api` to Laravel or using `VITE_API_BASE`).
 
-The laboratory now holds the **UpgradeAtlas field-guide build**: an Egypt-first gaming-laptop research instrument with sourced hardware profiles, an exact-versus-family confidence model and a research-library catalogue. It was recovered from the user's own saved build (its real stylesheet, entry module, component structure and hardware data) and rebuilt as working source. The previous three-page prototype and, before it, the unmounted experimental frontend are both archived, not active: branches `archive/pre-replit-prototype` and `archive/pre-prototype-frontend`; annotated tags `prototype-pre-replit-20261020-011151` and `legacy-prototype-frontend-final-2026-10-18`.
-
-The API-connected application under `apps/web` remains preserved and is not replaced by this change. It is an integration target, not a second design authority. No production rollout, backend change or database migration is implied.
-
-Status (internal RC, 2026-10-27): publication gates, staff admin API, manual intake readiness and browser-verified frontend integration are complete; schema bootstrap/parity is proven on a disposable database. The public catalog is **intentionally empty** — verified real SKUs: **0** (synthetic demo: 2, draft and hidden) until the owner approves exact SKUs and sources via `docs/SKU_SOURCE_APPROVAL.md`. This is an internal release candidate, not a production release; nothing is deployed.
+Status (internal release candidate): publication gates, staff admin API, manual intake validation, and frontend integration are implemented against a disposable PostgreSQL database. The public catalog stays intentionally empty (0 published SKUs; 2 draft/hidden test records) until sourced SKUs are approved via `docs/SKU_SOURCE_APPROVAL.md`.
 
 ## Local development (Windows)
 
