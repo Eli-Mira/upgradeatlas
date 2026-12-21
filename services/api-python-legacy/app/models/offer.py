@@ -1,4 +1,5 @@
 from datetime import datetime
+from decimal import Decimal
 
 from sqlalchemy import (
     BigInteger,
@@ -42,16 +43,16 @@ class RetailerOffer(Base, TimestampMixin):
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
-    sku_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("laptop_skus.id", ondelete="RESTRICT"), nullable=False)
-    retailer_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("retailers.id", ondelete="RESTRICT"), nullable=False)
+    sku_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("laptop_skus.id", ondelete="RESTRICT"), nullable=False, index=True)
+    retailer_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("retailers.id", ondelete="RESTRICT"), nullable=False, index=True)
     retailer_sku: Mapped[str | None] = mapped_column(String(128))
     product_url: Mapped[str] = mapped_column(Text, nullable=False)
     currency: Mapped[str] = mapped_column(String(8), nullable=False, default="EGP")
-    displayed_price_egp: Mapped[float | None] = mapped_column(Numeric(12, 2))
+    displayed_price_egp: Mapped[Decimal | None] = mapped_column(Numeric(12, 2))
     available_status: Mapped[str] = mapped_column(String(16), nullable=False, default="unknown")
-    observed_at: Mapped[datetime | None] = mapped_column()
-    recorded_at: Mapped[datetime] = mapped_column(default=func.now(), nullable=False)
-    source_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("sources.id", ondelete="RESTRICT"), nullable=False)
+    observed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=func.now(), nullable=False)
+    source_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("sources.id", ondelete="RESTRICT"), nullable=False, index=True)
     active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
 
 
@@ -63,8 +64,8 @@ class OfferPriceObservation(Base, TimestampMixin):
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
-    offer_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("retailer_offers.id", ondelete="CASCADE"), nullable=False)
-    price_egp: Mapped[float | None] = mapped_column(Numeric(12, 2))
+    offer_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("retailer_offers.id", ondelete="CASCADE"), nullable=False, index=True)
+    price_egp: Mapped[Decimal | None] = mapped_column(Numeric(12, 2))
     stock_status: Mapped[str] = mapped_column(String(16), nullable=False, default="unknown")
-    observed_at: Mapped[datetime] = mapped_column(default=func.now(), nullable=False)
-    source_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("sources.id", ondelete="RESTRICT"), nullable=False)
+    observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=func.now(), nullable=False)
+    source_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("sources.id", ondelete="RESTRICT"), nullable=False, index=True)

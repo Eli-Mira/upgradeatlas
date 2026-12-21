@@ -48,14 +48,14 @@ class Evidence(Base, TimestampMixin):
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
-    source_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("sources.id", ondelete="RESTRICT"), nullable=False)
+    source_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("sources.id", ondelete="RESTRICT"), nullable=False, index=True)
     locator: Mapped[str | None] = mapped_column(Text)  # page/section locator, not full text copy
     concise_paraphrase: Mapped[str] = mapped_column(Text, nullable=False)
     fact_scope: Mapped[str] = mapped_column(Text, nullable=False)  # exact SKU/field scope
     observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=func.now())
     verification_status: Mapped[str] = mapped_column(String(40), nullable=False, default="unverified")
-    reviewer_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("users.id", ondelete="SET NULL"))
-    superseded_by: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("evidence.id", ondelete="SET NULL"))
+    reviewer_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    superseded_by: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("evidence.id", ondelete="SET NULL"), index=True)
 
 
 class ConflictFlag(Base, TimestampMixin):
@@ -71,4 +71,4 @@ class ConflictFlag(Base, TimestampMixin):
     evidence_ids: Mapped[str] = mapped_column(Text, nullable=False, default="[]")  # JSON array stored as text (portable)
     status: Mapped[str] = mapped_column(String(16), nullable=False, default="open")
     resolution_notes: Mapped[str | None] = mapped_column(Text)
-    resolved_by: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("users.id", ondelete="SET NULL"))
+    resolved_by: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("users.id", ondelete="SET NULL"), index=True)

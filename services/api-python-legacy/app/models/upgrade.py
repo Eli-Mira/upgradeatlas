@@ -43,7 +43,7 @@ class RamConfiguration(Base, TimestampMixin):
     max_meaning: Mapped[str] = mapped_column(String(32), nullable=False, default="unknown")
     disassembly_risk_notes: Mapped[str | None] = mapped_column(Text)
     warranty_notes: Mapped[str | None] = mapped_column(Text)
-    evidence_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("evidence.id", ondelete="RESTRICT"))
+    evidence_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("evidence.id", ondelete="RESTRICT"), index=True)
 
 
 class StorageSlot(Base, TimestampMixin):
@@ -62,7 +62,7 @@ class StorageSlot(Base, TimestampMixin):
     pcie_generation: Mapped[str | None] = mapped_column(String(16))
     occupied_status: Mapped[str] = mapped_column(String(16), nullable=False, default="unknown")
     constraints_text: Mapped[str | None] = mapped_column(Text)
-    evidence_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("evidence.id", ondelete="RESTRICT"))
+    evidence_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("evidence.id", ondelete="RESTRICT"), index=True)
 
 
 class ComponentClass(Base, TimestampMixin):
@@ -87,11 +87,11 @@ class CompatibilityAssertion(Base, TimestampMixin):
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     sku_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("laptop_skus.id", ondelete="RESTRICT"), nullable=False)
-    component_class_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("component_classes.id", ondelete="RESTRICT"), nullable=False)
+    component_class_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("component_classes.id", ondelete="RESTRICT"), nullable=False, index=True)
     outcome: Mapped[str] = mapped_column(String(16), nullable=False, default="unknown")
     reason: Mapped[str] = mapped_column(Text, nullable=False)
     scope_notes: Mapped[str | None] = mapped_column(Text)
     confidence_level: Mapped[str] = mapped_column(String(32), nullable=False, default="unverified")
-    evidence_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("evidence.id", ondelete="RESTRICT"), nullable=False)
-    reviewed_by: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("users.id", ondelete="SET NULL"))
-    reviewed_at: Mapped[datetime | None] = mapped_column()
+    evidence_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("evidence.id", ondelete="RESTRICT"), nullable=False, index=True)
+    reviewed_by: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

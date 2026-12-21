@@ -1,4 +1,5 @@
 from datetime import datetime
+from decimal import Decimal
 
 from sqlalchemy import (
     BigInteger,
@@ -80,10 +81,10 @@ class Display(Base, TimestampMixin):
     __tablename__ = "displays"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
-    diagonal_inches: Mapped[float] = mapped_column(Numeric(4, 2), nullable=False)
+    diagonal_inches: Mapped[Decimal] = mapped_column(Numeric(4, 2), nullable=False)
     resolution_width: Mapped[int] = mapped_column(Integer, nullable=False)
     resolution_height: Mapped[int] = mapped_column(Integer, nullable=False)
-    refresh_hz: Mapped[float | None] = mapped_column(Numeric(6, 2))
+    refresh_hz: Mapped[Decimal | None] = mapped_column(Numeric(6, 2))
     panel_type: Mapped[str | None] = mapped_column(String(64))
     color_gamut: Mapped[str | None] = mapped_column(String(64))
     brightness_nits: Mapped[int | None] = mapped_column(Integer)
@@ -99,12 +100,12 @@ class LaptopSku(Base, TimestampMixin):
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
-    variant_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("laptop_variants.id", ondelete="RESTRICT"), nullable=False)
+    variant_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("laptop_variants.id", ondelete="RESTRICT"), nullable=False, index=True)
     manufacturer_part_number: Mapped[str] = mapped_column(String(128), nullable=False, unique=True)
     display_name: Mapped[str] = mapped_column(String(256), nullable=False)
-    cpu_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("cpus.id", ondelete="SET NULL"))
-    gpu_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("gpus.id", ondelete="SET NULL"))
-    display_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("displays.id", ondelete="SET NULL"))
+    cpu_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("cpus.id", ondelete="SET NULL"), index=True)
+    gpu_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("gpus.id", ondelete="SET NULL"), index=True)
+    display_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("displays.id", ondelete="SET NULL"), index=True)
     base_ram_gb: Mapped[int | None] = mapped_column(Integer)
     base_storage_gb: Mapped[int | None] = mapped_column(Integer)
     mass_g: Mapped[int | None] = mapped_column(Integer)

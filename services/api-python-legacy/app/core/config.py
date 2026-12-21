@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     database_url: str
     app_env: str = "development"
     app_log_level: str = "INFO"
+    db_connect_timeout: int = 5
 
 
 settings = Settings()

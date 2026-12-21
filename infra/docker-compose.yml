@@ -11,9 +11,9 @@ services:
       DB_CONNECTION: pgsql
       DB_HOST: postgres
       DB_PORT: 5432
-      DB_DATABASE: upgradeatlas
-      DB_USERNAME: postgres
-      DB_PASSWORD: postgres
+      DB_DATABASE: ${POSTGRES_DB:-upgradeatlas}
+      DB_USERNAME: ${POSTGRES_USER:-upgradeatlas}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD (see infra/.env.example)}
     depends_on:
       postgres:
         condition: service_healthy
@@ -30,15 +30,16 @@ services:
   postgres:
     image: postgres:16
     environment:
-      POSTGRES_DB: upgradeatlas
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-upgradeatlas}
+      POSTGRES_USER: ${POSTGRES_USER:-upgradeatlas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD (see infra/.env.example)}
+    # Local development only: never expose Postgres beyond the host.
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
       timeout: 5s
       retries: 5
