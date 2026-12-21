@@ -1,0 +1,13 @@
+{
+  "all_ok": true,
+  "ran_at": "2026-12-14T02:19:01.000867+00:00",
+  "gates": [
+    {
+      "command": "npm --prefix apps/web test",
+      "exit_code": 0,
+      "ok": true,
+      "elapsed_s": 0.64,
+      "tail": "> web@0.0.0 test\n> node --test test/costValidation.test.js test/api.test.js\n\n\u2714 fetchLaptops returns normalized pagination fields and trims long query strings (1.1856ms)\n\u2714 request throws ApiError on invalid JSON payload (0.4714ms)\n\u2714 postUpgradeOrReplace aborts with 408 ApiError on timeout (26.6117ms)\n\u2714 decimal strings accept explicit zero and boundaries (0.5934ms)\n\u2714 blank, malformed and ambiguous amounts are invalid (0.2063ms)\n\u2714 Arabic and Persian digit normalization does not erase grouping (0.1814ms)\n\u2714 both locales cover the same labels and result options (0.4835ms)\n\u2139 tests 7\n\u2139 suites 0\n\u2139 pass 7\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 99.2921"
+    }
+  ]
+}

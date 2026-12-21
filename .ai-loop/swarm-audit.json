@@ -1,0 +1,182 @@
+{
+  "repo": "upgradeatlas",
+  "audited_at": "2026-12-14T02:10:34.686848+00:00",
+  "roles": {
+    "refactor_ponytail": {
+      "role": "refactor_ponytail",
+      "score_1_to_10": 8,
+      "findings": [
+        {
+          "severity": "CRITICAL",
+          "file": ".github/workflows/ci.yml:46",
+          "issue": "Working directory 'services/api' does not exist in repo. Causes backend tests to fail silently or misconfigure.",
+          "minimal_fix": "Correct working directory to actual backend path (e.g., verify and update to correct Laravel project root)"
+        },
+        {
+          "severity": "HIGH",
+          "file": "apps/web/src/App.jsx:1",
+          "issue": "Unused imports: SmoothScroll, UpgradeCalculator. Dead code increases bundle size and maintenance cost.",
+          "minimal_fix": "Remove unused imports: SmoothScroll, UpgradeCalculator"
+        },
+        {
+          "severity": "HIGH",
+          "file": "prototypes/visual-redesign/index.html:1",
+          "issue": "Prototype HTML exists but is marked authoritative in README while main app diverges. Risk of design/version drift.",
+          "minimal_fix": "Consolidate frontend source or remove misleading prototype authority statement in README"
+        },
+        {
+          "severity": "MEDIUM",
+          "file": "services/api-python-legacy/app/core/config.py:1",
+          "issue": "Legacy Python API config present but not referenced anywhere. Likely orphaned code post-Laravel migration.",
+          "minimal_fix": "Remove legacy Python API if fully migrated; otherwise document purpose clearly"
+        },
+        {
+          "severity": "MEDIUM",
+          "file": "apps/web/src/components/Footer.jsx:13",
+          "issue": "Broken route '/upgrade-or-replace' listed in footer nav. No matching page component or route handler found.",
+          "minimal_fix": "Remove or correct broken navigation link to '/upgrade-or-replace'"
+        }
+      ],
+      "quick_wins": [
+        "Remove unused imports in apps/web/src/App.jsx",
+        "Delete orphaned services/api-python-legacy/",
+        "Fix nonexistent services/api path in CI workflow",
+        "Remove broken /upgrade-or-replace footer link",
+        "Decide on single frontend source of truth (main vs prototype)"
+      ],
+      "model": "qwen3-coder-480b-a35b-instruct:turbo",
+      "elapsed_s": 39.1
+    },
+    "ux_craft": {
+      "role": "ux_craft",
+      "score_1_to_10": 7,
+      "findings": [
+        {
+          "severity": "HIGH",
+          "file": "services/api-python-legacy/app/core/config.py:7",
+          "issue": "Hardcoded default database password ('ua-dev-change-me') is present in the config file. If this environment variable is not set in production, the app defaults to a weak credential, creating a severe security liability.",
+          "minimal_fix": "Remove the default value in the code (`database_url: str = ...`). Ensure the deployment pipeline provides a strong secret via `.env` or runtime variables; fail fast if missing."
+        },
+        {
+          "severity": "MEDIUM",
+          "file": "apps/web/index.html:2",
+          "issue": "The `<html>` tag hardcodes `lang=\"ar\"` and `dir=\"rtl\"`. This breaks accessibility expectations (screen reading, layout direction) if the user switches the locale in the app (e.g. to English) but the root DOM attributes remain static.",
+          "minimal_fix": "Remove hardcoded attributes from `index.html`. Ensure `App.jsx` programmatically updates `document.documentElement.lang` and `dir` on mount and locale change (hook logic exists at line 25+, but needs to target the root element explicitly if not handled by a framework wrapper)."
+        },
+        {
+          "severity": "MEDIUM",
+          "file": "apps/web/src/lib/api.js:3",
+          "issue": "The API base URL is hardcoded as relative path `/api/v1`. While fine for production single-origin deploys, this complicates local development if the backend runs on a different port (e.g. `localhost:8000`) than the frontend (e.g. `localhost:5173`), requiring proxy configuration rather than simple env var switching.",
+          "minimal_fix": "Change to `const BASE = import.meta.env.VITE_API_BASE || '/api/v1'` to allow direct backend connections during development without complex proxy setups."
+        },
+        {
+          "severity": "LOW",
+          "file": "apps/web/src/components/Footer.jsx:17",
+          "issue": "Footer margin-top is hardcoded to `mt-32`. This can lead to excessive whitespace on short pages or insufficient whitespace on long pages, creating a disjointed visual anchor.",
+          "minimal_fix": "Use a responsive distance utility or let the page content flow naturally to the footer, reducing vertical separation on smaller viewports."
+        },
+        {
+          "severity": "LOW",
+          "file": ".github/workflows/ci.yml:46",
+          "issue": "CI workflow attempts to run composer install in `services/api` (Laravel/PHP), but the `README.md` strongly implies the active/recovered frontend authority is in `prototypes/visual-redesign` (React/TS) or `apps/web` (React/Vite). There is a disconnect between the tracked repo architecture and the CI test path.",
+          "minimal_fix": "Verify the existence of `services/api` in the tracked files bundle. If the project is currently frontend-focused, remove or stub the backend job to prevent CI failures on missing directories."
+        }
+      ],
+      "quick_wins": [
+        "Add `aria-live` regions to dynamic content areas in the Catalog/SkuDetail components to announce search results to screen readers.",
+        "Ensure `contrast-ratio` checks pass for custom CSS variables like `--color-graphite-400` against white backgrounds.",
+        "Add `loading=\"lazy\"` to the hero image or ensure the 3D canvas `Hero3D` has a defined height to prevent Cumulative Layout Shift (CLS)."
+      ],
+      "model": "zai-glm-4-7:fp4",
+      "elapsed_s": 46.54
+    },
+    "humanizer": {
+      "role": "humanizer",
+      "score_1_to_10": 8,
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "file": "README.md:16",
+          "issue": "Robotic phrasing: 'The laboratory now holds the **UpgradeAtlas field-guide build**: an Egypt-first gaming-laptop research instrument...'",
+          "minimal_fix": "Rewrite in a more conversational tone, e.g., 'Our latest project is the UpgradeAtlas field guide, a research tool for gaming laptops in Egypt.'"
+        },
+        {
+          "severity": "LOW",
+          "file": "apps/web/src/App.jsx:17",
+          "issue": "Potential buzzword hype: 'exact-versus-family confidence model'",
+          "minimal_fix": "Consider rephrasing to focus on the actual functionality, e.g., 'a model that compares exact and family configurations'"
+        },
+        {
+          "severity": "MEDIUM",
+          "file": "prototypes/visual-redesign/index.html:8",
+          "issue": "Meta description is overly promotional: 'Independent gaming-laptop research for Egypt. Search sourced configurations, compare hardware details, and estimate upgrade-versus-replacement costs.'",
+          "minimal_fix": "Rewrite to focus on the actual content, e.g., 'Research and compare gaming laptops, including configurations and upgrade options.'"
+        },
+        {
+          "severity": "LOW",
+          "file": "apps/web/src/components/Hero3D.jsx:10",
+          "issue": "Technical jargon: 'Three.js is imported dynamically so it never enters the initial bundle, and every GPU resource is disposed on unmount.'",
+          "minimal_fix": "Consider adding a brief explanation or moving this detail to a more technical section"
+        }
+      ],
+      "quick_wins": [
+        "Replace 'Egypt-first' with a more descriptive phrase, e.g., 'designed for the Egyptian market'",
+        "Use more descriptive headings in README.md, e.g., 'Project Overview' instead of '# UpgradeAtlas'"
+      ],
+      "model": "meta-llama-3-3-70b-instruct:turbo",
+      "elapsed_s": 49.46
+    },
+    "bugs_perf": {
+      "role": "bugs_perf",
+      "parse_error": true,
+      "raw_excerpt": "{\"role\":\"bugs_perf\",\"score_1_to_10\":8,\"findings\":[{\"severity\":\"HIGH\",\"file\":\"apps/web/src/lib/api.js:21\",\"issue\":\"response.json() called without try-catch for malformed JSON responses - causes unhandled SyntaxError crashes\",\"minimal_fix\":\"Wrap response.json() in try-catch and throw ApiError on parse failure\"},{\"severity\":\"CRITICAL\",\"file\":\"apps/web/src/components/Hero3D.jsx:17\",\"issue\":\"useEffect return value is 'return undefined' which does nothing - cleanup function assigned but never returned properly\",\"minimal_fix\":\"Change 'return undefined' to 'return cleanup' at line 18 or remove the ear",
+      "findings": [],
+      "model": "poolside/laguna-xs-2.1",
+      "elapsed_s": 53.03
+    },
+    "security": {
+      "role": "security",
+      "score_1_to_10": 7,
+      "findings": [
+        {
+          "severity": "HIGH",
+          "file": ".github/workflows/ci.yml:12-14",
+          "issue": "Hardcoded database credentials in CI workflow (DB_PASSWORD: postgres). Secrets committed to version control; attackers with repo read access gain DB access in CI environment.",
+          "minimal_fix": "Replace hardcoded values with GitHub Actions secrets: ${{ secrets.DB_PASSWORD }}, ${{ secrets.DB_USERNAME }}, ${{ secrets.DB_DATABASE }}."
+        },
+        {
+          "severity": "HIGH",
+          "file": "services/api-python-legacy/app/core/config.py:7",
+          "issue": "Hardcoded database connection string with password (ua-dev-change-me) in source code. Default credential embedded in repo; if deployed unchanged, exposes PostgreSQL to anyone with network access.",
+          "minimal_fix": "Remove default value; require DATABASE_URL from environment. Use .env file (gitignored) for local dev; inject secret at deploy time."
+        },
+        {
+          "severity": "MEDIUM",
+          "file": "apps/web/src/lib/api.js:13-22",
+          "issue": "No request timeout on fetch calls. Upstream API hang can block event loop indefinitely, causing DoS via resource exhaustion.",
+          "minimal_fix": "Add AbortController with timeout (e.g., 10s) to every fetch: const controller = new AbortController(); const id = setTimeout(() => controller.abort(), 10000); fetch(..., { signal: controller.signal }).finally(() => clearTimeout(id))."
+        },
+        {
+          "severity": "MEDIUM",
+          "file": "apps/web/src/lib/api.js:25-35",
+          "issue": "User-supplied query parameters (q, brand, useCase, etc.) passed directly to Laravel backend without client-side validation/sanitization. Backend must validate, but defense-in-depth missing.",
+          "minimal_fix": "Add allowlist validation for enum-like params (brand, useCase) and length/character restrictions for free-text (q, maxPrice) before sending."
+        },
+        {
+          "severity": "LOW",
+          "file": "apps/web/index.html:2",
+          "issue": "HTML lang=\"ar\" dir=\"rtl\" hardcoded; locale determined client-side in App.jsx. Mismatch causes brief flash of wrong direction on load.",
+          "minimal_fix": "Set lang/dir dynamically in App.jsx after locale state initializes: document.documentElement.lang = locale; document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';"
+        }
+      ],
+      "quick_wins": [
+        "Rotate any exposed credentials (postgres, ua-dev-change-me) immediately",
+        "Add GitHub Actions secrets for all CI credentials",
+        "Enforce secret scanning in repo settings",
+        "Add fetch timeouts globally in api.js"
+      ],
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "elapsed_s": 58.95
+    }
+  }
+}

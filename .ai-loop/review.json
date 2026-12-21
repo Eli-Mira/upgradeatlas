@@ -1,0 +1,8 @@
+{
+  "verdict": "PASS",
+  "iteration": 1,
+  "blocking_issues": [],
+  "non_blocking": [],
+  "ponytail_check": "PASS",
+  "reviewer_model": "openai/gpt-oss-120b"
+}
