@@ -4,7 +4,6 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from app.db.session import SessionLocal
 from app.models.catalog import Brand, LaptopFamily, LaptopVariant, LaptopSku
 
 

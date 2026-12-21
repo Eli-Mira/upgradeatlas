@@ -1,4 +1,3 @@
-from datetime import datetime
 from decimal import Decimal
 
 from sqlalchemy import (
@@ -10,17 +9,10 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
-    DateTime,
-    func,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base
-
-
-class TimestampMixin:
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=func.now(), nullable=False)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=func.now(), onupdate=func.now(), nullable=False)
+from app.db.base import Base, TimestampMixin
 
 
 class Brand(Base, TimestampMixin):

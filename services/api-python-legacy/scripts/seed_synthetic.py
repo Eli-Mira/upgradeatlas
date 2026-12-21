@@ -99,5 +99,5 @@ def run() -> None:
 
 
 if __name__ == "__main__":
-    os.environ.setdefault("DATABASE_URL", str(settings.database_url))
+    os.environ.setdefault("DATABASE_URL", settings.database_url.get_secret_value())
     run()
